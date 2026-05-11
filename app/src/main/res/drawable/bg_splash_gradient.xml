@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Base dark background -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#0B0B0B" />
+        </shape>
+    </item>
+
+    <!-- Main yellow glow -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="50%"
+                android:centerY="30%"
+                android:gradientRadius="700dp"
+                android:startColor="#7EC49A0D"
+                android:centerColor="#2DDFAF27"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+
+    <!-- Secondary golden glow -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="50%"
+                android:centerY="75%"
+                android:gradientRadius="500dp"
+                android:startColor="#7EC49A0D"
+                android:centerColor="#2DDFAF27"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+
+    <!-- Soft vertical overlay -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="90"
+                android:startColor="#00000000"
+                android:centerColor="#08746666"
+                android:endColor="#22000000" />
+        </shape>
+    </item>
+
+</layer-list>

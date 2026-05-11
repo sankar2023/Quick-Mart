@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- res/values/themes.xml -->
+    <style name="ThemeOverlay.QuickMart.BottomSheet"
+        parent="ThemeOverlay.Material3.BottomSheetDialog">
+
+        <!-- Make bottom sheet background transparent so our layout corners are visible -->
+        <item name="bottomSheetStyle">@style/Widget.QuickMart.BottomSheet</item>
+    </style>
+
+    <style name="Widget.QuickMart.BottomSheet"
+        parent="Widget.Material3.BottomSheet.Modal">
+
+        <!-- Transparent background -->
+        <item name="android:background">@android:color/transparent</item>
+
+        <!-- Optional: remove default tint -->
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+    <style name="Base.Theme.QuickMart"
+        parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorOnBackground">@color/on_background</item>
+
+        <item name="colorPrimaryContainer">#FFF8E1</item>   <!-- Soft warm yellow -->
+
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
+
+        <item name="android:windowBackground">?attr/android:colorBackground</item>
+        <item name="android:statusBarColor">?attr/android:colorBackground</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+
+    </style>
+
+    <style name="Theme.QuickMart" parent="Base.Theme.QuickMart"/>
+
+    <style name="ProfileImageShape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="ProductImageShape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="BottomNavText">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="CircleAppearance">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+</resources>

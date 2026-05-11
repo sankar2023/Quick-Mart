@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Background adapts to light/dark theme -->
+    <solid android:color="?attr/colorSurface" />
+
+    <!-- Selected border uses app primary color -->
+    <stroke
+        android:width="2dp"
+        android:color="?attr/colorPrimary" />
+
+    <!-- Rounded corners -->
+    <corners android:radius="16dp" />
+
+</shape>

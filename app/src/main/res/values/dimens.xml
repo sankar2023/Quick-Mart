@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Same as your fragment_home padding -->
+    <dimen name="banner_side_padding">20dp</dimen>
+
+</resources>

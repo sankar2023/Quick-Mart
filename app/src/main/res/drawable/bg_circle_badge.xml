@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <!-- Yellow background -->
+    <solid android:color="#FFD740" />
+
+    <!-- Stroke automatically adapts to light/dark theme -->
+    <stroke
+        android:width="2dp"
+        android:color="?attr/colorOutline" />
+
+</shape>

@@ -1,0 +1,871 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profileContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:paddingTop="10dp"
+    tools:context=".ProfileFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="32dp">
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="14dp"
+            android:fontFamily="sans-serif-black"
+            android:text="My Profile"
+            android:textColor="?attr/colorOnBackground"
+            android:textSize="28sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- ================================================= -->
+        <!-- PROFILE IMAGE -->
+        <!-- ================================================= -->
+        <FrameLayout
+            android:id="@+id/avatarContainer"
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:layout_marginTop="32dp"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Profile Image -->
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivProfileImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="6dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_human"
+                app:shapeAppearanceOverlay="@style/CircleAppearance"
+                app:strokeColor="?attr/colorPrimary"
+                app:strokeWidth="2.5dp"
+                app:tint="?attr/colorOnSurfaceVariant" />
+
+            <!-- Verified Badge -->
+            <ImageView
+                android:id="@+id/ivVerifiedBadge"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_circle_badge"
+                android:padding="5dp"
+                android:src="@drawable/ic_doctor_shield"
+                app:tint="?attr/colorOnPrimary" />
+
+        </FrameLayout>
+
+        <!-- ================================================= -->
+        <!-- USER INFO -->
+        <!-- ================================================= -->
+        <TextView
+            android:id="@+id/txtUserName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:fontFamily="sans-serif-black"
+            android:text="John Doe"
+            android:textColor="?attr/colorOnBackground"
+            android:textSize="28sp"
+            app:layout_constraintTop_toBottomOf="@id/avatarContainer"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="John Doe" />
+
+        <TextView
+            android:id="@+id/txtUserEmail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="john.doe@gmail.com"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="14sp"
+            app:layout_constraintTop_toBottomOf="@id/txtUserName"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="john.doe@gmail.com" />
+
+        <!-- ================================================= -->
+        <!-- EDIT PROFILE BUTTON -->
+        <!-- ================================================= -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEditProfile"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:layout_marginTop="20dp"
+            android:paddingHorizontal="28dp"
+            android:text="Edit Profile"
+            android:textAllCaps="false"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:cornerRadius="28dp"
+            app:icon="@drawable/ic_edit"
+            app:iconPadding="8dp"
+            app:iconSize="18dp"
+            app:iconTint="?attr/colorPrimary"
+            app:strokeColor="?attr/colorPrimary"
+            app:layout_constraintTop_toBottomOf="@id/txtUserEmail"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- ================================================= -->
+        <!-- STATS -->
+        <!-- ================================================= -->
+        <LinearLayout
+            android:id="@+id/layoutStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="18dp"
+            android:weightSum="2"
+            app:layout_constraintTop_toBottomOf="@id/btnEditProfile">
+
+            <!-- Total Orders -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                app:cardBackgroundColor="?attr/colorSurface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/colorOutline"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TOTAL ORDERS"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="10sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.08" />
+
+                    <TextView
+                        android:id="@+id/tvTotalOrdersValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="0"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif-black" />
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Wallet Balance -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                app:cardBackgroundColor="?attr/colorSurface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/colorOutline"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="WALLET BALANCE"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="10sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.08" />
+
+                    <TextView
+                        android:id="@+id/tvWalletBalanceValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="₹0"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif-black" />
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutProfileOptions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:layout_marginHorizontal="18dp"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@id/layoutStats">
+
+            <!-- ===================================================== -->
+            <!-- ACCOUNT ACTIVITY -->
+            <!-- ===================================================== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Section Title -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginBottom="12dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.08"
+                    android:text="ACCOUNT ACTIVITY"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="12sp" />
+
+                <!-- Section Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="?attr/colorSurface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="?attr/colorOutline"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <!-- ================= MY ORDERS ================= -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/cardOrders"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingHorizontal="18dp">
+
+                            <View
+                                android:id="@+id/iconBgOrders"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:background="@drawable/bg_icon_box"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_orders"
+                                app:tint="?attr/colorPrimary"
+                                app:layout_constraintTop_toTopOf="@id/iconBgOrders"
+                                app:layout_constraintBottom_toBottomOf="@id/iconBgOrders"
+                                app:layout_constraintStart_toStartOf="@id/iconBgOrders"
+                                app:layout_constraintEnd_toEndOf="@id/iconBgOrders" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_marginEnd="12dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="My Orders"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="15sp"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/iconBgOrders"
+                                app:layout_constraintEnd_toStartOf="@id/ivArrowOrders" />
+
+                            <ImageView
+                                android:id="@+id/ivArrowOrders"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="?attr/colorOnSurfaceVariant"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginHorizontal="16dp"
+                            android:background="?attr/colorOutline" />
+
+                        <!-- ================= SAVED ADDRESSES ================= -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/cardAddresses"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingHorizontal="18dp">
+
+                            <View
+                                android:id="@+id/iconBgAddresses"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:background="@drawable/bg_icon_box"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_location"
+                                app:tint="?attr/colorPrimary"
+                                app:layout_constraintTop_toTopOf="@id/iconBgAddresses"
+                                app:layout_constraintBottom_toBottomOf="@id/iconBgAddresses"
+                                app:layout_constraintStart_toStartOf="@id/iconBgAddresses"
+                                app:layout_constraintEnd_toEndOf="@id/iconBgAddresses" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_marginEnd="12dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="Saved Addresses"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="15sp"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/iconBgAddresses"
+                                app:layout_constraintEnd_toStartOf="@id/ivArrowAddresses" />
+
+                            <ImageView
+                                android:id="@+id/ivArrowAddresses"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="?attr/colorOnSurfaceVariant"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginHorizontal="16dp"
+                            android:background="?attr/colorOutline" />
+
+                        <!-- ================= WALLET & PAYMENTS ================= -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/cardWallet"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingHorizontal="18dp">
+
+                            <View
+                                android:id="@+id/iconBgWallet"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:background="@drawable/bg_icon_box"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_wallet"
+                                app:tint="?attr/colorPrimary"
+                                app:layout_constraintTop_toTopOf="@id/iconBgWallet"
+                                app:layout_constraintBottom_toBottomOf="@id/iconBgWallet"
+                                app:layout_constraintStart_toStartOf="@id/iconBgWallet"
+                                app:layout_constraintEnd_toEndOf="@id/iconBgWallet" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_marginEnd="12dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="Wallet &amp; Payments"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="15sp"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/iconBgWallet"
+                                app:layout_constraintEnd_toStartOf="@id/ivArrowWallet" />
+
+                            <ImageView
+                                android:id="@+id/ivArrowWallet"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="?attr/colorOnSurfaceVariant"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginHorizontal="16dp"
+                            android:background="?attr/colorOutline" />
+
+                        <!-- ================= FAVOURITES ================= -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/cardFavourites"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingHorizontal="18dp">
+
+                            <View
+                                android:id="@+id/iconBgFavourites"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:background="@drawable/bg_icon_box"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_heart"
+                                app:tint="?attr/colorPrimary"
+                                app:layout_constraintTop_toTopOf="@id/iconBgFavourites"
+                                app:layout_constraintBottom_toBottomOf="@id/iconBgFavourites"
+                                app:layout_constraintStart_toStartOf="@id/iconBgFavourites"
+                                app:layout_constraintEnd_toEndOf="@id/iconBgFavourites" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_marginEnd="12dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="Favourites"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="15sp"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/iconBgFavourites"
+                                app:layout_constraintEnd_toStartOf="@id/ivArrowFavourites" />
+
+                            <ImageView
+                                android:id="@+id/ivArrowFavourites"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="?attr/colorOnSurfaceVariant"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+            <!-- ===================================================== -->
+            <!-- ASSISTANCE & REWARDS -->
+            <!-- ===================================================== -->
+            <LinearLayout
+                android:id="@+id/layoutAssistanceRewards"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="vertical">
+
+                <!-- Section Title -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginBottom="12dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.08"
+                    android:text="ASSISTANCE &amp; REWARDS"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="12sp" />
+
+                <!-- Section Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="?attr/colorSurface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="?attr/colorOutline"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <!-- ================================================= -->
+                        <!-- HELP 24/7 -->
+                        <!-- ================================================= -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/cardHelp"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingHorizontal="18dp">
+
+                            <View
+                                android:id="@+id/iconBgHelp"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:background="@drawable/bg_icon_box"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_support"
+                                app:tint="?attr/colorPrimary"
+                                app:layout_constraintTop_toTopOf="@id/iconBgHelp"
+                                app:layout_constraintBottom_toBottomOf="@id/iconBgHelp"
+                                app:layout_constraintStart_toStartOf="@id/iconBgHelp"
+                                app:layout_constraintEnd_toEndOf="@id/iconBgHelp" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_marginEnd="12dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="Help 24/7"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="15sp"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/iconBgHelp"
+                                app:layout_constraintEnd_toStartOf="@id/ivArrowHelp" />
+
+                            <ImageView
+                                android:id="@+id/ivArrowHelp"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="?attr/colorOnSurfaceVariant"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Divider -->
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginHorizontal="16dp"
+                            android:background="?attr/colorOutline" />
+
+                        <!-- ================================================= -->
+                        <!-- REFER & EARN -->
+                        <!-- ================================================= -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/btnRefer"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingHorizontal="18dp">
+
+                            <View
+                                android:id="@+id/iconBgRefer"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:background="@drawable/bg_icon_box"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_gift_box"
+                                app:tint="?attr/colorPrimary"
+                                app:layout_constraintTop_toTopOf="@id/iconBgRefer"
+                                app:layout_constraintBottom_toBottomOf="@id/iconBgRefer"
+                                app:layout_constraintStart_toStartOf="@id/iconBgRefer"
+                                app:layout_constraintEnd_toEndOf="@id/iconBgRefer" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_marginEnd="12dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="Refer &amp; Earn"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="15sp"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/iconBgRefer"
+                                app:layout_constraintEnd_toStartOf="@id/ivArrowRefer" />
+
+                            <ImageView
+                                android:id="@+id/ivArrowRefer"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="?attr/colorOnSurfaceVariant"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+            <!-- ===================================================== -->
+            <!-- PREFERENCES -->
+            <!-- ===================================================== -->
+            <LinearLayout
+                android:id="@+id/layoutPreferences"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="vertical">
+
+                <!-- Section Title -->
+                <TextView
+                    android:id="@+id/tvHeaderPreferences"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginBottom="12dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.08"
+                    android:text="PREFERENCES"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="12sp" />
+
+                <!-- Preferences Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPreferences"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="?attr/colorSurface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="?attr/colorOutline"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <!-- ================================================= -->
+                        <!-- LOGOUT -->
+                        <!-- ================================================= -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/btnLogout"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingHorizontal="18dp">
+
+                            <View
+                                android:id="@+id/iconBgLogout"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:background="@drawable/bg_icon_box"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_logout"
+                                app:tint="?attr/colorPrimary"
+                                app:layout_constraintTop_toTopOf="@id/iconBgLogout"
+                                app:layout_constraintBottom_toBottomOf="@id/iconBgLogout"
+                                app:layout_constraintStart_toStartOf="@id/iconBgLogout"
+                                app:layout_constraintEnd_toEndOf="@id/iconBgLogout" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_marginEnd="12dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="Logout"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="15sp"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/iconBgLogout"
+                                app:layout_constraintEnd_toStartOf="@id/ivArrowLogout" />
+
+                            <ImageView
+                                android:id="@+id/ivArrowLogout"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="?attr/colorOnSurfaceVariant"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Divider -->
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginHorizontal="16dp"
+                            android:background="?attr/colorOutline" />
+
+                        <!-- ================================================= -->
+                        <!-- ABOUT US -->
+                        <!-- ================================================= -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/btnAboutUs"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingHorizontal="18dp">
+
+                            <View
+                                android:id="@+id/iconBgAbout"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:background="@drawable/bg_icon_box"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_info"
+                                app:tint="?attr/colorPrimary"
+                                app:layout_constraintTop_toTopOf="@id/iconBgAbout"
+                                app:layout_constraintBottom_toBottomOf="@id/iconBgAbout"
+                                app:layout_constraintStart_toStartOf="@id/iconBgAbout"
+                                app:layout_constraintEnd_toEndOf="@id/iconBgAbout" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_marginEnd="12dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="About Us"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="15sp"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/iconBgAbout"
+                                app:layout_constraintEnd_toStartOf="@id/ivArrowAbout" />
+
+                            <ImageView
+                                android:id="@+id/ivArrowAbout"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="?attr/colorOnSurfaceVariant"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+            <!-- ===================================================== -->
+            <!-- DELETE ACCOUNT BUTTON -->
+            <!-- ===================================================== -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cardDeleteAccount"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="32dp"
+                android:text="Delete My Account"
+                android:textAllCaps="false"
+                android:textColor="?attr/colorError"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="?attr/colorSurface"
+                app:cornerRadius="14dp"
+                app:icon="@android:drawable/ic_menu_delete"
+                app:iconGravity="textStart"
+                app:iconPadding="10dp"
+                app:iconSize="20dp"
+                app:iconTint="?attr/colorError"
+                app:strokeColor="?attr/colorError"
+                app:strokeWidth="1dp" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
